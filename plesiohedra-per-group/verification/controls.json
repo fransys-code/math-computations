@@ -1,0 +1,14 @@
+[
+ {"label": "control: group 214, point printed by Schmitt for Engel's record (expected 38 faces)", "group": 214, "point": ["427/6984", "761/6984", "1421/6984"], "f_vector": [70, 106, 38], "face_sizes": {"3": 12, "4": 11, "5": 6, "6": 5, "8": 1, "16": 1, "20": 1, "28": 1}},
+ {"label": "control: group 98, c/a = 727/500, Schmitt's point (expected 35 faces)", "group": 98, "point": ["62/125", "41/125", "79/1000"], "c_over_a_squared": "528529/250000", "f_vector": [66, 99, 35]},
+ {"label": "control: group 178, c/a = 163/200, Schmitt's point in our axes (expected 34 faces)", "group": 178, "point": ["64/125", "13/125", "43/1500"], "c_over_a_squared": "26569/40000", "f_vector": [64, 96, 34]},
+ {"label": "control: group 122, c/a = 5/4, Schmitt's best point (expected 31 faces)", "group": 122, "point": ["629/1259", "1249/2518", "3/2518"], "c_over_a_squared": "25/16", "f_vector": [58, 87, 31]},
+ {"label": "control: group 167, c/a = 323/250, Schmitt's best point in our axes (expected 26 faces)", "group": 167, "point": ["-41/125", "-21/125", "59/750"], "c_over_a_squared": "104329/62500", "f_vector": [46, 70, 26]},
+ {"label": "control: group 88, c/a = 3497/1000, Schmitt's best point moved to origin choice 1 (expected 23 faces)", "group": 88, "point": ["62/125", "333/500", "229/1000"], "c_over_a_squared": "12229009/1000000", "f_vector": [42, 63, 23]},
+ {"label": "control: group 110, c/a = 527/1000, Schmitt's best point (expected 22 faces)", "group": 110, "point": ["344/1413", "583/2826", "0"], "c_over_a_squared": "277729/1000000", "f_vector": [40, 60, 22]},
+ {"label": "control: group 221 at the origin, cube", "group": 221, "point": ["0", "0", "0"], "f_vector": [8, 12, 6]},
+ {"label": "control: group 229 at the origin, truncated octahedron", "group": 229, "point": ["0", "0", "0"], "f_vector": [24, 36, 14]},
+ {"label": "control: group 225 at the origin, rhombic dodecahedron", "group": 225, "point": ["0", "0", "0"], "f_vector": [14, 24, 12]},
+ {"label": "control: group 191 at the origin, hexagonal prism", "group": 191, "point": ["0", "0", "0"], "c_over_a_squared": "1", "f_vector": [12, 18, 8]},
+ {"label": "negative control: group 122 point shifted by 1/1000, 34 faces claimed", "expect": "fail", "group": 122, "point": ["115/248", "6008/7909", "1067/7970"], "c_over_a_squared": "5373/6301", "f_vector": [64, 96, 34]}
+]

@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+face-neighborly-polyhedra/verification/cgal/build/
+isohedral-polydrafters/search/iso
+polyomino-odd-rectangles/search/oi

@@ -1,0 +1,24 @@
+{
+ "n": 20,
+ "ks": [
+  5,
+  7,
+  9
+ ],
+ "tasks": 960,
+ "missing_tasks": [],
+ "fixed_polyominoes": 22964779660,
+ "free_polyominoes": 2870671950,
+ "free_matches_A000105": true,
+ "fixed_matches_A001168": true,
+ "rectangular_shapes_skipped": 3,
+ "shapes_tested": 2870671947,
+ "shapes_with_bbox_corner": 1819235902,
+ "shapes_searched": 1819235902,
+ "rectangles_tested": 13270659257,
+ "search_nodes": 44267282753,
+ "max_nodes_single_search": 16385,
+ "successes": 0,
+ "hits": [],
+ "cpu_seconds": 3414.4
+}
