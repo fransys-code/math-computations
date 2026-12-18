@@ -2,7 +2,12 @@
 
 - **9 triangles:** range 7.26 × 10⁻⁶ (previous best we know of: 1.2735 × 10⁻⁴, Li 2026).
 - **11 triangles** (added 24 November 2026): range 5.68 × 10⁻⁸ (previous best we know of:
-  4.152 × 10⁻⁶, Mansow 2003), hence also Δ(13) ≤ 4.81 × 10⁻⁸. See [below](#11-triangles).
+  4.152 × 10⁻⁶, Mansow 2003), hence also Δ(13) ≤ 4.81 × 10⁻⁸, since improved to
+  3.596 × 10⁻⁹ by W. Ji ([Zenodo](https://doi.org/10.5281/zenodo.25292557), 16 December 2026). See [below](#11-triangles).
+
+W. Ji published the same values for 9 and 11 triangles on 16 December 2026
+([9](https://doi.org/10.5281/zenodo.25288391), [11](https://doi.org/10.5281/zenodo.25292557)). Our dissections date
+from 23 and 24 November 2026.
 
 By Monsky's theorem (1970) a square cannot be cut into an odd number of triangles of equal area. The
 *quantitative Monsky problem* asks how close one can get: for odd n, let Δ(n) be the smallest possible
@@ -33,7 +38,8 @@ Three geometrically distinct dissections (up to the symmetries of the square) re
 all three are given.
 
 > **Status.** Not checked by a third party; novelty not confirmed by experts. This is an **upper
-> bound only**: the exact value of Δ(9) remains open. The dissection itself is verified exactly
+> bound only**: the exact value of Δ(9) remains open. (Ji also announces that every minimiser for
+> 9 triangles has 11 nodes and at least two T-junctions; we have not checked this.) The dissection itself is verified exactly
 > (see below), so the bound Δ(9) ≤ r\* does not depend on the search. That r\* is the minimum is a
 > plausible conjecture, not a theorem: the search optimises each combinatorial type numerically from
 > several starting points, which is a heuristic, and it gives no lower bound. Novelty was checked by
@@ -93,6 +99,8 @@ N = 10) has range 4.1479 × 10⁻⁶, slightly below Mansow's 4.152 × 10⁻⁶,
 > third party; novelty not confirmed by experts. Novelty was checked by a web search on 24 November
 > 2026: MathWorld's "Quantitative Monsky Problem" entry gives no value for 11 triangles, and the only
 > 2026 arXiv paper on the problem we found (Li, arXiv:2609.22693) treats 5, 7 and 9 triangles.
+> Outside arXiv, D. Chen ([Zenodo](https://doi.org/10.5281/zenodo.24724797), December 2026) and W. Ji announce that
+> log log(1/Δ(n)) grows linearly in n; we have not checked their proofs.
 
 *En français : un découpage du carré unité en 11 triangles d'écart d'aires r₁₁\* ≈ 5,68 × 10⁻⁸,
 73 fois moins que la meilleure valeur publiée à notre connaissance (4,152 × 10⁻⁶, Mansow 2003) ;

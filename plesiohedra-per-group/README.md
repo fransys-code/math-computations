@@ -6,8 +6,8 @@ number of faces is 38 (P. Engel, 1981, group I4₁32, No. 214), and the best pro
 (Bochiş, Sabariego and Santos). M. W. Schmitt's thesis (FU Berlin, 2016) explored the tetragonal,
 trigonal, hexagonal and cubic groups on rational grids and tabulated the cells found for each group.
 
-This repository gives, for the 26 space-group types in which more than 38 faces is not excluded
-by the bounds quoted in that thesis, the cell with the most faces found by a guided computer search, with
+This repository gives, for the 26 space-group types in which more than 38 faces is not excluded, for
+points with trivial stabilizer, by the bounds quoted in that thesis, the cell with the most faces found by a guided computer search, with
 exact rational data and an exact verifier. No cell with more than 38 faces was found. Four per-group
 values are larger than the largest ones in Schmitt's tables; the other 22 are equal to his:
 
@@ -17,6 +17,9 @@ values are larger than the largest ones in Schmitt's tables; the other 22 are eq
 | I4₁/a (No. 88) | **30** | (56, 84, 30) | √(406693/256671) ≈ 1.2588 | 23, p. 37 | yes: improvement |
 | R-3c (No. 167) | **27** | (48, 73, 27) | √(20031/6155) ≈ 1.8040 | 26, p. 102 | yes: improvement |
 | I4₁cd (No. 110) | **24** | (44, 66, 24) | √(62682/660757) ≈ 0.3080 | 22, p. 55 | no: region not explored by Schmitt |
+
+See also T. S. Orden's plesiohedron-census ([Zenodo](https://doi.org/10.5281/zenodo.22502081), 2026), whose per-group
+maxima do not exceed Schmitt's in these four groups.
 
 "Schmitt (2016)" is the best value found by Schmitt's grid search (not a proven maximum), with
 the printed page of the table of that group in his thesis.

@@ -10,15 +10,19 @@ trihex, octasquare, bevelhex), using that software.
 
 The main finding is a **22-drafter polydrafter with Heesch number 5**: it can be surrounded by five
 complete hole-free coronas (126 copies), but not by six. It is the only one among the 33,078,305
-holeless free 22-drafters. For unmarked polyforms, the largest Heesch number previously reported is 4
-(Kaplan); Mann and Thomas reached 5 with edge-marked polyforms, and Bašić's record 6 is not a polyform.
+holeless free 22-drafters. Larger unmarked polyforms with Heesch number 5 or 6 were
+already known: Bašić's record tile (2021, Heesch number 6) is itself a union of 285 drafters, and A. Bakker's
+[Heesch Number Atlas](https://heesch-atlas.netlify.app/census) lists others. Mann's edge-marked hexapillars reached 5
+earlier (2004). To our knowledge, this 22-drafter is the smallest polydrafter known with Heesch number at least 5. (An
+earlier version of this page wrongly gave 4 as the previous record for unmarked polyforms.)
 We also found a **16-kite polykite with Heesch number 4** (four coronas, 61 copies), the only one among
-the 15,032,772 holeless free 16-kites.
+the 15,032,772 holeless free 16-kites. Heesch number 4 itself is not new for polykites: Kaplan's 11-hexes with Heesch
+number 4 are unions of 66 kites.
 
 > **Status.** Not checked by a third party; novelty not confirmed (unpublished computations may
 > exist). Heesch numbers are computed, as in Kaplan's work, for copies placed on the underlying grid.
-> The four coronas are re-checked by an independent program (`verification/`); the impossibility
-> of a fifth corona relies on the SAT solver used by `heesch-sat`. Corrections and pointers to
+> The coronas of both witnesses (five and four) are re-checked by an independent program
+> (`verification/`); the impossibility of one more corona relies on the SAT solver used by `heesch-sat`. Corrections and pointers to
 > prior work are welcome: please open an issue.
 
 *Résumé en français : un polydrafter de 22 drafters de nombre de Heesch 5 (cinq couronnes, pas six) et un polykite de 16 cerfs-volants de nombre de Heesch 4 (quatre couronnes
@@ -50,6 +54,9 @@ Interactive figure (French): https://totocaedres.fransys.io/pistes/heesch/notre-
 | poly-(3.6.3.6)-tiles (trihex) | 1–14 | 5,034,908 | 3 |
 | poly-(4.8.8)-tiles (octasquare) | 1–12 | 9,503,373 | 3 |
 | poly-(4.6.12)-tiles (bevelhex) | 1–10 | 2,030,603 | 2 |
+
+The bevelhex counts for 4 to 10 cells, and part of the octasquare counts up to 10 cells, were published earlier by D. Frey
+([heesch-forge](https://github.com/Darian-Frey/heesch-forge), May 2026), who also covers bevelhex size 11.
 
 Erratum (24 November 2026): the first version of the census missed 132 very elongated polydrafters
 (1 of 23 drafters, 131 of 24 drafters), for which the classification program stopped without output.

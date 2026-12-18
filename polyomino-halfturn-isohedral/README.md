@@ -22,7 +22,9 @@ not. There is no counterexample with at most 20 cells.
 > half (a shape has an isohedral tiling) is confirmed by counts that agree with J. Myers' tables for
 > every size. The negative half (a shape does not tile) relies, beyond 13 cells, on a single program
 > that is not published here; the verifier in this repository redoes the whole argument independently
-> up to 13 cells only. Corrections and pointers to prior work are welcome: please open an issue.
+> up to 13 cells only. J. Myers' classification gives independent support: for n ≤ 20, only 3,062,633 polyominoes tile the
+> plane without tiling by translation or by 180° rotation in his tables, so all other shapes without such a tiling are
+> already non-tilers there. We compared totals, not lists of shapes. Corrections and pointers to prior work are welcome: please open an issue.
 
 *Résumé en français : pour tout polyomino d'au plus 20 cases, la réponse à la question 2 de Winslow
 est oui. Parmi les 3 873 759 682 polyominos libres de 1 à 20 cases, 17 338 482 ont un pavage

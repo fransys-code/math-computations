@@ -1,7 +1,7 @@
 # 1,325 combinatorial types of 8-face polyhedra that cannot be convex
 
 How many different shapes (combinatorial types) of polyhedra with 8 faces cannot be realised by
-a convex polyhedron? M. Gardner (1983) quotes 277, with neither source nor definition;
+a convex polyhedron? M. Gardner (*My Best Mathematical and Logic Puzzles*, Dover, 1994, as cited by Grünbaum) quotes 277, with neither source nor definition;
 B. Grünbaum ("Acoptic polyhedra", 1999) writes that he does not know what this number counts,
 lists 17 non-convex types with 7 faces and poses the enumeration problem. This repository
 contains one exact realisation of each of **1,325 pairwise different types with 8 faces**, found
@@ -15,9 +15,9 @@ by a computer search, and an independent exact verifier.
 
 > **Status.** Not checked by a third party; novelty not confirmed (unpublished or overlooked
 > enumerations may exist). This is a **lower bound, not a complete count**: plane arrangements
-> were sampled at random, and the setting is restricted (see below). In particular the two known
-> 8-face polyhedra of genus 3 (Mizhaev; Röst and Vígh, 2026) were not reached by the sampling
-> and are not among the 1,325. Every listed shape is checked by the program in `verification/`,
+> were sampled at random, and the setting is restricted (see below). In particular the three 8-face polyhedra
+> of genus 3 known to us (two by Mizhaev, 2020, see [arXiv:2611.28066](https://arxiv.org/abs/2611.28066); one by Röst and
+> Vígh, 2026) were not reached by the sampling and are not among the 1,325. Every listed shape is checked by the program in `verification/`,
 > which was written independently of the search. Corrections and pointers to prior work are
 > welcome: please open an issue.
 
@@ -43,7 +43,8 @@ Interactive figures (French): https://totocaedres.fransys.io/octaedres
 
 Some observations:
 
-- three tori have 8 hexagonal faces; in one of them (`5b99445f278c00ba1bda`) every face shares
+- three tori have 8 hexagonal faces (such a torus was already known, see
+  [MathWorld](https://mathworld.wolfram.com/ToroidalPolyhedron.html)); in one of them (`5b99445f278c00ba1bda`) every face shares
   exactly one edge with 6 of the 7 others, and the 4 pairs of faces that do not touch form a
   perfect matching;
 - 7 tori have no pair of faces sharing more than one edge; all types of genus 0 and 2 have one;

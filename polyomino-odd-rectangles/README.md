@@ -4,9 +4,10 @@ A polyomino *tiles a rectangle with k copies* when k congruent copies of it (rot
 reflections allowed) fill a rectangle exactly. The smallest such k is the *order* of the polyomino,
 the smallest odd one its *odd-order*. Rectangles have order 1. For non-rectangular polyominoes, 3
 copies are impossible (Stewart and Wormstein, 1992), and the known odd numbers of copies start at 11
-(Klarner, 1969), then 15, 21, 27, … (Golomb), 35, 49, 221 (Reid, 1997). Whether 5, 7 or 9 copies of
-a non-rectangular polyomino can tile a rectangle is open
-(see OEIS [A126140](https://oeis.org/A126140) and [A126141](https://oeis.org/A126141), and
+(Klarner, 1969), then 15, 21, 27, … (Golomb), 35, 49, 221 (Reid, 1997). For 5 copies,
+T. B. Hughes announced in November 2026 a proof of impossibility for all non-rectangular polyominoes, formalized in Lean and
+[not yet refereed](https://github.com/mathdiscoveries/polyomino-odd-order); it supersedes our computation for 5 copies. For
+7 and 9 copies the question is open, to our knowledge (see OEIS [A126140](https://oeis.org/A126140) and [A126141](https://oeis.org/A126141), and
 [MathOverflow question 11753](https://mathoverflow.net/questions/11753)).
 
 This repository contains an exhaustive computer search:
@@ -21,15 +22,18 @@ rectangle of area 5n, 7n and 9n. In particular none of them has order or odd-ord
 > correctness of the search program `search/oi.c` and of the runs summarised in `results/`. The
 > program is cross-checked against an independent Python solver for small sizes, on positive
 > controls, and its shape counts agree with OEIS for every size; that is evidence, not a proof.
-> The only earlier computation we know of is a comment by "Zomulgustar" on the MathOverflow question
-> (April 2016) reporting no 5-, 7- or 9-copy rectangle for n ≤ 13, with a few 13-ominoes left.
+> Earlier computations: a comment by "Zomulgustar" on the MathOverflow question
+> (April 2016) reporting no 5-, 7- or 9-copy rectangle for n ≤ 13, with a few 13-ominoes left;
+> and A. Talon's thesis ([arXiv:2002.11615](https://arxiv.org/abs/2002.11615), 2020), which computed orders up to 18 cells
+> and found no odd order greater than 1.
 > Corrections and pointers to prior work
 > are welcome: please open an issue.
 
 *Résumé en français : aucun polyomino non rectangulaire d'au plus 24 cases ne pave un rectangle avec
 exactement 5, 7 ou 9 copies (recherche exhaustive sur 881 milliards de formes). Résultat négatif : il
 repose sur le programme de recherche publié ici, recoupé par un solveur Python indépendant sur les
-petites tailles. Pas encore vérifié par un tiers ; nouveauté non confirmée. La taille 24 est en cours.*
+petites tailles. Pas encore vérifié par un tiers ; nouveauté non confirmée. Pour 5 copies, une preuve
+générale a été annoncée par T. B. Hughes en novembre 2026.*
 
 Interactive figure (French): https://totocaedres.fransys.io/pistes/polyominos-rectangles/notre-travail
 

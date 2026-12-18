@@ -3,17 +3,23 @@
 Let u(n) be the largest number of pairs at distance exactly 1 among n points in the plane (Erdős's
 unit distance problem, [OEIS A186705](https://oeis.org/A186705)). The values u(n) are known for
 n ≤ 21 (Schade; Ágoston and Pálvölgyi; Alexeev, Mixon and Parshall,
-[arXiv:2412.11914](https://arxiv.org/abs/2412.11914)), and 60 ≤ u(22) ≤ 61.
+[arXiv:2412.11914](https://arxiv.org/abs/2412.11914)), and the last paper proves 60 ≤ u(22) ≤ 61.
 
-This repository contains a computation showing that **no unit-distance graph has 22 vertices and
+**The value u(22) = 60 is not new.** The Artificial Wasteland project published it in September 2026
+([page](https://artwaste.land/strata/the-sixty-first-distance/),
+[Zenodo](https://doi.org/10.5281/zenodo.23273602)), before this repository (25 November 2026). It has since
+announced u(23) = 64 and u(24) = 68. To our knowledge these results are not refereed.
+
+This repository contains a separate computation showing that **no unit-distance graph has 22 vertices and
 61 edges, hence u(22) = 60**.
 
-> **Status.** Not checked by a third party; novelty not confirmed. The enumeration relies on a
-> **single implementation** (`enumeration/ud.cpp`); no independent second enumeration of the
-> 61-edge case exists yet. The result also relies on two published lists that we did not re-prove:
+> **Status.** Not checked by a third party. An earlier version of this page did not cite the
+> Artificial Wasteland result (corrected on 18 December 2026 after a new literature search). The enumeration relies on a
+> **single implementation** (`enumeration/ud.cpp`). The earlier Artificial Wasteland
+> enumeration uses different code and reaches the same conclusion; both use nauty and the Globus–Parshall list. The result also relies on two published lists that we did not re-prove:
 > the 74 forbidden graphs of Globus and Parshall
 > ([arXiv:1905.07829](https://arxiv.org/abs/1905.07829)) and the six "totally unfaithful" patterns
-> of Alexeev, Mixon and Parshall. Corrections and pointers to prior work are welcome: please open
+> listed by Alexeev, Mixon and Parshall, five of which are due to Globus and Parshall. Corrections and pointers to prior work are welcome: please open
 > an issue.
 
 ## Method
@@ -32,9 +38,11 @@ public).
    of edges). Every induced subgraph is then also a full unit-distance graph, so none contains a
    pattern forcing two non-adjacent vertices to be at distance 1. The paper applies this filter at
    the last level only; applying it at every level divides the number of nodes by 3 to 4.
+   Artificial Wasteland had already applied it during the enumeration, from 12 vertices on.
 3. **Rhombus certificates.** In an embedding with distinct points, every 4-cycle (a, b, c, d) of
    unit edges is a rhombus, so f(a) + f(c) = f(b) + f(d). If a rational combination of these linear
    equations gives f(u) = f(v) for two distinct vertices, the graph is not a unit-distance graph.
+   This is the rhombus test of Alexeev, Mixon and Parshall (Section 4).
 
 ## Result
 

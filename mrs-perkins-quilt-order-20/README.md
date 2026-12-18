@@ -12,7 +12,7 @@ much faster method.
 | Order | Graphs examined | Dissections (A221841) | Largest side (A089047) |
 |---|---|---|---|
 | 19 | 10,213,424,233 | **9,392,946** | **126** (the conjectured value) |
-| 20 | 57,974,895,671 | **39,823,705** | **158** |
+| 20 | 57,974,895,671 | **39,823,705** | **158** (the conjectured value) |
 
 Consequences for f(n):
 
@@ -21,6 +21,11 @@ Consequences for f(n):
   known values, A005670 is determined without a gap up to n = 154.
 - **f(155) ≥ 21, f(156) ≥ 21, and f(n) ≥ 21 for every n ≥ 159.**
 - f(122) = f(126) = 19 (already given by Wynn's table).
+
+The values f(n) = 20 for n = 121, 123, 124, 125 and 127 were first proved by A. Henriksson
+([Zenodo](https://doi.org/10.5281/zenodo.23757265), 29 October 2026) by a different method; our enumeration confirms them
+independently. For the other sides, 20-square dissections were already known (Pegg, Anderson); what is added here is the
+lower bound.
 
 Order 19 also gives A221842(19) = 75,063,024 and A232484(19) = 178,649.
 

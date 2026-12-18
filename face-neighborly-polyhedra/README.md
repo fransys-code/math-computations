@@ -7,12 +7,15 @@ two such polyhedra found by computer search, the exact data and three independen
 Interactive 3D figures: https://totocaedres.fransys.io (French) · https://totocaedres.fransys.io/en
 
 > **Status.** P1 and P2 pass three independent exact verifiers written for this project, but
-> they have **not yet been checked by a third party**, and their novelty is **not confirmed**.
-> The classical open problem (12 faces, genus 6, exactly one edge per pair of faces) is **not**
-> solved here. Independent checks and pointers to prior work are very welcome: please open an issue.
+> they have not been peer reviewed. They were re-checked in exact arithmetic by
+> [kaoalllex/polyhedrons](https://github.com/kaoalllex/polyhedrons) (December 2026). Their novelty is **not confirmed**.
+> The classical case (12 faces, genus 6, exactly one edge per pair of faces) is **not** addressed here. A computer-assisted
+> proof that no such polyhedron exists was announced by A. Pirozhkov
+> ([arXiv:2612.22739](https://arxiv.org/abs/2612.22739), December 2026, preprint). It does not apply to P1 and P2, in which
+> some pairs of faces share several edges. Independent checks and pointers to prior work are very welcome: please open an issue.
 
 *Résumé en français : deux polyèdres à 12 faces et 11 trous dont toutes les faces se touchent
-deux à deux, avec leurs coordonnées exactes, et trois vérificateurs indépendants. Pas encore vérifiés par un tiers ; nouveauté non confirmée.*
+deux à deux, avec leurs coordonnées exactes, et trois vérificateurs indépendants. Revérifiés par un tiers (kaoalllex/polyhedrons, décembre 2026), non relus par des pairs ; nouveauté non confirmée.*
 
 ## The two polyhedra
 
@@ -37,7 +40,8 @@ Two observations from the search:
 
 - the plane arrangement of P1 carries exactly two D2-symmetric face-neighbourly surfaces, P1
   and a polyhedron of the combinatorial type of P2 (and conversely); in a given arrangement,
-  the P1-type solid is contained in the P2-type one, which has 8 more cells;
+  the P2-type solid is contained in the P1-type one, which has 8 more cells (an earlier version of this page said the
+  opposite; the error was pointed out by kaoalllex/polyhedrons);
 - in 175 nearby arrangement types that carry a solution, the solver proves that no
   face-neighbourly surface of lower genus exists in the same arrangement.
 
