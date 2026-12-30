@@ -10,8 +10,9 @@ divisor of their sides, into which an n × n square can be cut
   recent catalogue may exist.
 
 > **Status.** Obtained with the help of an AI system (Claude). Not checked by a third party or reviewed
-> by a mathematician; novelty not confirmed. The lists at orders 24 and 25 come from a **single
-> program**, so every value f(n) ≥ 25 rests on it. This is a computation, not a formal proof.
+> by a mathematician; novelty not confirmed. All the lists up
+> to order 25 were obtained by **two programs** with identical results; both use the same mathematical method
+> and were written with the same AI system. This is a computation, not a formal proof.
 > Corrections and pointers to prior work are welcome: please open an issue.
 
 ## Results
@@ -46,7 +47,8 @@ minimal according to the lists above. For the other 75, we do not know.
   Jr.'s catalogue; the others from our lists.
 - `results/record_quilts_81.txt`: the 81 improved quilts.
 - `verification/check_quilts.py`: independent checker (no code shared with the search).
-- `search/`: the program that computes the lists. Its comments are in French.
+- `search/`: the first program that computes the lists. Its comments are in French.
+- `second-search/`: a second program, with exact arithmetic and its own graph generator. Comments in French.
 
 ## Verify
 
@@ -60,22 +62,31 @@ that the three result files agree. The **lower bounds** rest on the completeness
 ## Method
 
 A dissection corresponds to a planar electrical network (Brooks, Smith, Stone and Tutte, 1940). Each network
-splits into series, parallel and 3-connected parts. The program lists the rectangles that j squares can form,
+splits into series, parallel and 3-connected parts. The first program lists the rectangles that j squares can form,
 order by order, by filling the edges of the 3-connected planar graphs produced by
 [plantri](https://users.cecs.anu.edu.au/~bdm/plantri/) (Brinkmann and McKay) with smaller rectangles. For
 squares, the last edge is solved for directly. This gives the possible *sides*, not the number of dissections.
 
-Each solution kept is confirmed in exact integers. The search itself uses double-precision numbers with a
-tolerance of 10⁻⁹: a solution lost to rounding would be missed. We have not proved that this cannot happen.
+Each solution kept is confirmed in exact integers. The first search itself uses double-precision numbers with a
+tolerance of 10⁻⁹, so on its own it could miss a solution because of rounding.
+
+The second program uses no floating-point numbers. It works modulo the prime p = 1,073,741,827, and tests all
+positions of the outer edge of a graph at once. An equality between fractions stays true modulo p as long as no
+denominator vanishes. Here, up to factors of at most 832, the denominators count spanning trees of a planar
+network with at most 26 edges: there are fewer than 2²⁶ of them, less than p. So the arithmetic loses no
+solution. It does not use plantri either: `graphs3c.cpp` builds the 3-connected planar graphs by adding edges
+and by the dual operation (Tutte's wheel theorem).
 
 Checks made:
 
-- Orders up to 23 were also computed by two other programs, with the same lists. All three
-  use the same decomposition and graphs from plantri.
+- The second program gives the same lists of sides for every order from 1 to 25, and the same rectangles for
+  every order from 1 to 21 (629,501 at order 21).
+- Orders up to 23 were also computed by two other programs, with the same lists. All four programs use the same
+  decomposition; only the second program above does without plantri.
 - The lists at orders 19 and 20 agree with our separate enumeration of all dissections, for the sides that
   matter there (92 and more, 121 and more).
 - The numbers of graphs with 24, 25 and 26 edges (5,623,571, 19,358,410 and 67,078,828) agree with
-  [A002840](https://oeis.org/A002840).
+  [A002840](https://oeis.org/A002840), with plantri and with our generator.
 - No value is above the catalogue, and all 655 quilts of order 25 were rebuilt and checked.
 
 ## Recompute
@@ -85,15 +96,18 @@ Needs Linux, g++ with OpenMP, Python 3 and plantri 5.5.
 ```bash
 search/run.sh /path/to/plantri work 17 832 8     # orders 1 to 17: under a minute
 search/run.sh /path/to/plantri work25 25 832 28  # orders 1 to 25: about 6.5 hours, 8 GB of disk
+
+second-search/run.sh second 17 832 8     # second program (AVX-512, no plantri)
+second-search/run.sh second25 25 832 28  # about 1 h 45 min, under 14 GB of memory, 4 GB of disk
 ```
 
 The result is `sides_by_order.txt` in the work folder, to compare with `results/sides_by_order_1_25.txt`.
-The scripts were rearranged for this folder. This version was rerun up to order 17 (same lists); the run up to order
+The scripts of `search/` were rearranged for this folder. This version was rerun up to order 17 (same lists); the run up to order
 25 used the same program with our original scripts.
 
 *Résumé en français : nombre minimal de carrés pour tous les côtés de 1 à 832, et 81 découpages avec une pièce de
-moins que le catalogue consulté. Les listes aux ordres 24 et 25 viennent d'un seul programme ; pas encore vérifié
-par un tiers.*
+moins que le catalogue consulté. Les listes jusqu'à l'ordre 25 ont été obtenues par deux programmes, avec les mêmes
+résultats ; pas encore vérifié par un tiers.*
 
 ## Licence
 
