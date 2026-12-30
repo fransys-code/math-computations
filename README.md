@@ -12,6 +12,7 @@ Results with a written, human-readable proof are in [math-theorems](https://gith
 | [face-neighborly-polyhedra](face-neighborly-polyhedra) | Two face-neighbourly polyhedra with 12 faces and genus 11 |
 | [heesch-polykites](heesch-polykites) | A polydrafter with Heesch number 5, a polykite with Heesch number 4, census of Heesch numbers |
 | [isohedral-polydrafters](isohedral-polydrafters) | A polydrafter with isohedral number 9, and seven with isohedral number 6 |
+| [mrs-perkins-quilt-exact-832](mrs-perkins-quilt-exact-832) | Mrs. Perkins's quilt: the minimum number of squares for every side up to 832, and 81 quilts with one square fewer than the catalogue |
 | [mrs-perkins-quilt-order-20](mrs-perkins-quilt-order-20) | Mrs. Perkins's quilt: all dissections of a square into 19 and 20 squares |
 | [plesiohedra-per-group](plesiohedra-per-group) | Plesiohedra with many faces, group by group (34 faces in I-42d) |
 | [polyomino-halfturn-isohedral](polyomino-halfturn-isohedral) | Winslow's problem 2 holds for all polyominoes with at most 20 cells |
