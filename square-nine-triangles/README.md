@@ -87,15 +87,16 @@ triangles with range R into one into n + 2 triangles with range n R/(n + 2). Hen
 **How it was found.** Same method as for 9 triangles. A dissection into 11 triangles with N nodes, B of
 them on the boundary, has 2N − B − 13 T-junctions, so 9 ≤ N ≤ 13 and 4 ≤ B ≤ 2N − 13: 30 layers (N, B).
 Every disc triangulation of each layer was generated with plantri and every combinatorial type was
-optimised numerically (2.8 × 10⁹ types in the finished layers). On 24 November 2026, 29 of the 30 layers were
-complete; the last one (N = 13, B = 4, all nine interior nodes T-junctions) was still running. The best
+optimised numerically (3.2 × 10⁹ types). All 30 layers are complete; the last one (N = 13, B = 4, all nine
+interior nodes T-junctions) finished on 24 November 2026, with best range 5.70 × 10⁻⁶. The best
 value per number of nodes: 1.3980 × 10⁻⁶ (N = 10), **5.6823 × 10⁻⁸ (N = 11)**, 6.8644 × 10⁻⁸
-(N = 12), 1.4273 × 10⁻⁷ (N = 13, layer B = 4 excepted). The best triangulation found (no T-junction,
+(N = 12), 1.4273 × 10⁻⁷ (N = 13). A second run of all 30 layers with other random seeds and more
+starting points (30–31 December 2026) gave the same best value in every layer. The best triangulation found (no T-junction,
 N = 10) has range 4.1479 × 10⁻⁶, slightly below Mansow's 4.152 × 10⁻⁶, which serves as a calibration.
 
 > **Status.** Same caveats as for 9 triangles: this is an **upper bound only**; the dissection is
 > verified exactly, but the claim that r₁₁\* is the minimum is not proved (each combinatorial type is
-> optimised from a few starting points, a heuristic, and one layer is unfinished). Not checked by a
+> optimised from a few starting points, a heuristic). Not checked by a
 > third party; novelty not confirmed by experts. Novelty was checked by a web search on 24 November
 > 2026: MathWorld's "Quantitative Monsky Problem" entry gives no value for 11 triangles, and the only
 > 2026 arXiv paper on the problem we found (Li, arXiv:2609.22693) treats 5, 7 and 9 triangles.
