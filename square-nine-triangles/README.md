@@ -90,8 +90,8 @@ Every disc triangulation of each layer was generated with plantri and every comb
 optimised numerically (3.2 × 10⁹ types). All 30 layers are complete; the last one (N = 13, B = 4, all nine
 interior nodes T-junctions) finished on 24 November 2026, with best range 5.70 × 10⁻⁶. The best
 value per number of nodes: 1.3980 × 10⁻⁶ (N = 10), **5.6823 × 10⁻⁸ (N = 11)**, 6.8644 × 10⁻⁸
-(N = 12), 1.4273 × 10⁻⁷ (N = 13). A second run of all 30 layers with other random seeds and more
-starting points (30–31 December 2026) gave the same best value in every layer. The best triangulation found (no T-junction,
+(N = 12), 1.4273 × 10⁻⁷ (N = 13). A second run of all 30 layers with other random seeds
+(30–31 December 2026) gave the same best value in every layer. The best triangulation found (no T-junction,
 N = 10) has range 4.1479 × 10⁻⁶, slightly below Mansow's 4.152 × 10⁻⁶, which serves as a calibration.
 
 > **Status.** Same caveats as for 9 triangles: this is an **upper bound only**; the dissection is
