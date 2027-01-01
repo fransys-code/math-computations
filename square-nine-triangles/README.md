@@ -1,10 +1,12 @@
-# Dissections of the square into 9, 11 and 13 triangles with small area range
+# Dissections of the square into 9, 11, 13 and 15 triangles with small area range
 
 - **9 triangles:** range 7.26 × 10⁻⁶ (previous best we know of: 1.2735 × 10⁻⁴, Li 2026).
 - **11 triangles** (added 24 November 2026): range 5.68 × 10⁻⁸ (previous best we know of:
   4.152 × 10⁻⁶, Mansow 2003). See [below](#11-triangles).
 - **13 triangles** (added 1 January 2027): range 1.4503 × 10⁻¹² (previous best we know of:
   3.595 × 10⁻⁹, W. Ji, 16 December 2026). See [below](#13-triangles).
+- **15 triangles** (added 1 January 2027): range 1.8080 × 10⁻¹⁴ (previous best we know of:
+  7.940 × 10⁻¹², W. Ji, 16 December 2026). See [below](#15-triangles).
 
 W. Ji published the same values for 9 and 11 triangles on 16 December 2026
 ([9](https://doi.org/10.5281/zenodo.25288391), [11](https://doi.org/10.5281/zenodo.25292557)). Our dissections date
@@ -144,6 +146,38 @@ For 13 triangles, 2 runs out of 11 reached this value; the others stopped at 4.4
 que la meilleure valeur publiée à notre connaissance (3,595 × 10⁻⁹, W. Ji, décembre 2026). Majorant seulement, vérifié en
 arithmétique exacte, non relu par un tiers ; une valeur plus petite existe peut-être.*
 
+## 15 triangles
+
+*Added 1 January 2027.* `data/n15/dissection_A.json` is a dissection of the unit square into 15 triangles with range below
+1.8080 × 10⁻¹⁴, hence
+
+**Δ(15) ≤ 1.8080 × 10⁻¹⁴.**
+
+The best published value we know of is 7.940 × 10⁻¹² (W. Ji, 16 December 2026,
+[Zenodo](https://doi.org/10.5281/zenodo.25292557)), about 440 times larger. The dissection has 15 nodes, 9 of them on the
+boundary of the square (the 4 corners included), 4 T-junctions and 2 other interior nodes. Seven triangles have an area
+slightly above 1/15 and eight slightly below; within each group the areas agree to within 10⁻⁶⁰. The coordinates are exact
+rationals.
+
+```
+nodes      0 (0.24001, 1)  1 (1, 1)  2 (0.66662, 0.44447)  3 (0, 0)  4 (0.55295, 0.90504)
+           5 (0, 0.53333)  6 (0, 1)  7 (1, 0.26668)  8 (0, 0.79999)  9 (0.5, 0.26667)
+           10 (1, 0)  11 (0.81818, 0.82456)  12 (0.50003, 0.53332)  13 (0.25, 0.26667)  14 (0.5, 0)
+triangles  0-6-2  11-4-7  2-7-4  2-4-0  11-1-0  2-6-8  11-7-1  8-5-12
+           5-9-12  12-9-10  7-12-10  13-3-14  13-5-3  14-9-5  14-10-9
+T-junctions: 2 on 12–7, 4 on 0–11, 12 on 8–2, 13 on 5–14
+```
+
+Same search as for 13 triangles, with the same parameters; the best type was then refined with 90 digits, since double
+precision is not sufficient at this scale. 3 runs out of 6 reached this value; the others stopped at 2.49 × 10⁻¹³ or higher.
+
+> **Status.** Same as for 13 triangles: an **upper bound only**, verified exactly, with no claim of minimality. Not checked by a
+> third party; novelty not confirmed by experts (same searches, 1 January 2027).
+
+*En français : un découpage du carré unité en 15 triangles d'écart d'aires inférieur à 1,8080 × 10⁻¹⁴, environ 440 fois moins
+que la meilleure valeur publiée à notre connaissance (7,940 × 10⁻¹², W. Ji, décembre 2026). Majorant seulement, vérifié en
+arithmétique exacte, non relu par un tiers.*
+
 ## Files
 
 - `data/range_polynomial.json` — the polynomial above (integer coefficients, highest degree first), a
@@ -159,7 +193,8 @@ arithmétique exacte, non relu par un tiers ; une valeur plus petite existe peut
     less than 10⁻³⁸;
   - `nodes_decimal` — the exact coordinates to 50 decimal places.
 - `data/n11/` — the same two kinds of files for the 11-triangle dissection.
-- `data/n13/dissection_A.json` — the 13-triangle dissection, in rational coordinates only (`nodes_rational`).
+- `data/n13/dissection_A.json`, `data/n15/dissection_A.json` — the 13- and 15-triangle dissections, in rational
+  coordinates only (`nodes_rational`).
 - `verify.py` — standalone verifier (Python 3 standard library only).
 
 Dissection A, to 5 decimal places (nodes 2, 3, 4 and 8 are T-junctions):
@@ -189,7 +224,7 @@ exact arithmetic:
    segments; each area equals (1 + 4r\*)/9 or (1 − 5r\*)/9 exactly, so the range is exactly r\*;
 3. P is irreducible modulo a prime, hence over Q: r\* has degree 15 (for 11 triangles: 30, modulo 37).
 
-For 13 triangles only the first check applies, with the bound 1.4503 × 10⁻¹²; the T-junction nodes are also checked to lie
+For 13 and 15 triangles only the first check applies, with the bounds 1.4503 × 10⁻¹² and 1.8080 × 10⁻¹⁴; the T-junction nodes are also checked to lie
 strictly inside their segments.
 
 Output obtained (about 30 seconds):
@@ -221,7 +256,11 @@ r* < 0.000004152 (previous record, Mansow 2003): ratio 73.07
 dissection_A.json: 13 triangles, 13 nodes, 4 T-junctions
   rational check : valid dissection of the unit square, range = 0.000000000001450290856427035683044283... < 0.0000000000014503
   7 areas above 1/13, 6 below; ratio to the previous bound (Ji 2026): 2479
-ALL CHECKS PASSED (5 dissection(s))
+=== 15 triangles (data/n15)
+dissection_A.json: 15 triangles, 15 nodes, 4 T-junctions
+  rational check : valid dissection of the unit square, range = 0.000000000000018079967767469228033705... < 0.00000000000001808
+  7 areas above 1/15, 8 below; ratio to the previous bound (Ji 2026): 439
+ALL CHECKS PASSED (6 dissection(s))
 ```
 
 The verifier rejects deliberately corrupted data (a moved node, a changed coefficient, a reversed

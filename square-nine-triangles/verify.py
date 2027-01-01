@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Standalone exact verifier for the dissections of the unit square into 9 triangles (data/), into 11
-triangles (data/n11/) and into 13 triangles (data/n13/).
+triangles (data/n11/), into 13 triangles (data/n13/) and into 15 triangles (data/n15/).
 
 Python 3 standard library only; knows nothing about how the dissections were found.
 
-For each dissection, two independent checks (for 13 triangles, only the first one: the data are rational).
+For each dissection, two independent checks (for 13 and 15 triangles, only the first one: the data are rational).
 
 1. Rational check. The nodes are given as exact rationals (a rational perturbation of the optimal
    dissection). Checks, in exact rational arithmetic: every node is in the closed unit square, every
@@ -22,7 +22,7 @@ For each dissection, two independent checks (for 13 triangles, only the first on
 P is also checked to be irreducible over Q (it is irreducible modulo a prime), so r* is algebraic of
 degree deg P.
 
-usage: verify.py [9] [11] [13]      (default: all sets)
+usage: verify.py [9] [11] [13] [15]      (default: all sets)
 """
 import glob
 import json
@@ -39,6 +39,7 @@ SETS = {
 # sets given by rational coordinates only (no range polynomial)
 RATIONAL_SETS = {
     13: (os.path.join('data', 'n13'), Fraction(14503, 10 ** 16), Fraction(3595, 10 ** 12), 'Ji 2026'),
+    15: (os.path.join('data', 'n15'), Fraction(18080, 10 ** 18), Fraction(7940, 10 ** 15), 'Ji 2026'),
 }
 
 
@@ -308,7 +309,7 @@ def verify_rational_set(n):
         assert rng < claimed < previous
         high = [a / 2 > Fraction(1, n) for a in twice]
         assert high == [bool(z) for z in d['high_area']]
-        print('  rational check : valid dissection of the unit square, range = %s... < %s' % (decimal(rng, 36), decimal(claimed, 16)))
+        print('  rational check : valid dissection of the unit square, range = %s... < %s' % (decimal(rng, 36), decimal(claimed, 18).rstrip('0')))
         print('  %d areas above 1/%d, %d below; ratio to the previous bound (%s): %.0f' % (sum(high), n, n - sum(high), source, float(previous / rng)))
     return len(files)
 

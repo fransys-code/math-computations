@@ -17,7 +17,7 @@ Results with a written, human-readable proof are in [math-theorems](https://gith
 | [plesiohedra-per-group](plesiohedra-per-group) | Plesiohedra with many faces, group by group (34 faces in I-42d) |
 | [polyomino-halfturn-isohedral](polyomino-halfturn-isohedral) | Winslow's problem 2 holds for all polyominoes with at most 20 cells |
 | [polyomino-odd-rectangles](polyomino-odd-rectangles) | No non-rectangular polyomino with at most 24 cells tiles a rectangle with exactly 5, 7 or 9 copies (5 copies: general proof since announced by T. B. Hughes) |
-| [square-nine-triangles](square-nine-triangles) | Dissections of the square into 9, 11 and 13 triangles with small area range |
+| [square-nine-triangles](square-nine-triangles) | Dissections of the square into 9, 11, 13 and 15 triangles with small area range |
 | [unit-distances-22-points](unit-distances-22-points) | At most 60 unit distances among 22 points in the plane: u(22) = 60 (published earlier by Artificial Wasteland; separate computation) |
 
 > **Status.** These results were obtained with the help of AI agents (Claude Code). None has yet been
