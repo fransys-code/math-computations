@@ -1,9 +1,10 @@
-# Dissections of the square into 9 and 11 triangles with small area range
+# Dissections of the square into 9, 11 and 13 triangles with small area range
 
 - **9 triangles:** range 7.26 × 10⁻⁶ (previous best we know of: 1.2735 × 10⁻⁴, Li 2026).
 - **11 triangles** (added 24 November 2026): range 5.68 × 10⁻⁸ (previous best we know of:
-  4.152 × 10⁻⁶, Mansow 2003), hence also Δ(13) ≤ 4.81 × 10⁻⁸, since improved to
-  3.596 × 10⁻⁹ by W. Ji ([Zenodo](https://doi.org/10.5281/zenodo.25292557), 16 December 2026). See [below](#11-triangles).
+  4.152 × 10⁻⁶, Mansow 2003). See [below](#11-triangles).
+- **13 triangles** (added 1 January 2027): range 1.4503 × 10⁻¹² (previous best we know of:
+  3.595 × 10⁻⁹, W. Ji, 16 December 2026). See [below](#13-triangles).
 
 W. Ji published the same values for 9 and 11 triangles on 16 December 2026
 ([9](https://doi.org/10.5281/zenodo.25288391), [11](https://doi.org/10.5281/zenodo.25292557)). Our dissections date
@@ -82,7 +83,7 @@ T-junctions: 3 on 0–2, 8 on 7–10, 9 on 5–4
 adding two triangles of area 1/n along one side of the square and rescaling turns a dissection into n
 triangles with range R into one into n + 2 triangles with range n R/(n + 2). Hence
 **Δ(13) ≤ (11/13) r₁₁\* ≈ 4.8081 × 10⁻⁸** (the same lemma applied to Mansow's dissection gives
-3.51 × 10⁻⁶). We did not search 13 triangles directly.
+3.51 × 10⁻⁶). A direct search gives much less: see [13 triangles](#13-triangles).
 
 **How it was found.** Same method as for 9 triangles. A dissection into 11 triangles with N nodes, B of
 them on the boundary, has 2N − B − 13 T-junctions, so 9 ≤ N ≤ 13 and 4 ≤ B ≤ 2N − 13: 30 layers (N, B).
@@ -108,6 +109,41 @@ N = 10) has range 4.1479 × 10⁻⁶, slightly below Mansow's 4.152 × 10⁻⁶,
 r₁₁\* est algébrique de degré 30. On en déduit Δ(13) ≤ (11/13) r₁₁\* ≈ 4,81 × 10⁻⁸. Majorant
 seulement, vérifié en arithmétique exacte, non relu par un tiers.*
 
+## 13 triangles
+
+*Added 1 January 2027.* `data/n13/dissection_A.json` is a dissection of the unit square into 13 triangles with range below
+1.4503 × 10⁻¹², hence
+
+**Δ(13) ≤ 1.4503 × 10⁻¹².**
+
+The best published value we know of is 3.595 × 10⁻⁹ (W. Ji, 16 December 2026,
+[Zenodo](https://doi.org/10.5281/zenodo.25292557)), about 2,480 times larger. The dissection has 13 nodes, 7 of them on the
+boundary of the square (the 4 corners included), 4 T-junctions and 2 other interior nodes. Seven triangles have an area
+slightly above 1/13 and six slightly below; within each group the areas agree to within 10⁻⁵⁰. The coordinates are exact
+rationals. We have not identified the limiting range as an algebraic number.
+
+```
+nodes      0 (0.95489, 0.30075)  1 (0.39454, 0.72545)  2 (0.19726, 0.61006)  3 (1, 0)
+           4 (0, 0)              5 (0.69898, 0.22015)  6 (0, 0.22010)        7 (1, 1)
+           8 (0.39453, 0.22013)  9 (1, 0.15385)       10 (0.81818, 0.74590) 11 (0, 1)
+          12 (0.39454, 1)
+triangles  4-5-6  4-3-9  12-1-0  10-9-7  2-6-8  0-4-9  0-10-12  11-2-12  5-1-8  7-12-10  1-5-0  2-8-12  2-11-6
+T-junctions: 0 on 10–9, 1 on 8–12, 5 on 4–0, 8 on 6–5
+```
+
+**How it was found.** Not by enumeration, which seems out of reach for 13 triangles, but by a local search (simulated
+annealing) over combinatorial types, started from random types, each type being optimised numerically. With the same
+parameters the search recovers the values above for 9 triangles (24 runs out of 24) and for 11 triangles (12 runs out of 18).
+For 13 triangles, 2 runs out of 11 reached this value; the others stopped at 4.4774 × 10⁻¹¹ or higher.
+
+> **Status.** An **upper bound only**, verified exactly (see below). Since most runs stop at larger values, a smaller range may
+> well exist: we do not claim that this one is the minimum. Not checked by a third party; novelty not confirmed by experts. On
+> 1 January 2027 we searched the web, arXiv, Zenodo and W. Ji's repository and found no smaller value for 13 triangles.
+
+*En français : un découpage du carré unité en 13 triangles d'écart d'aires inférieur à 1,4503 × 10⁻¹², environ 2 480 fois moins
+que la meilleure valeur publiée à notre connaissance (3,595 × 10⁻⁹, W. Ji, décembre 2026). Majorant seulement, vérifié en
+arithmétique exacte, non relu par un tiers ; une valeur plus petite existe peut-être.*
+
 ## Files
 
 - `data/range_polynomial.json` — the polynomial above (integer coefficients, highest degree first), a
@@ -123,6 +159,7 @@ seulement, vérifié en arithmétique exacte, non relu par un tiers.*
     less than 10⁻³⁸;
   - `nodes_decimal` — the exact coordinates to 50 decimal places.
 - `data/n11/` — the same two kinds of files for the 11-triangle dissection.
+- `data/n13/dissection_A.json` — the 13-triangle dissection, in rational coordinates only (`nodes_rational`).
 - `verify.py` — standalone verifier (Python 3 standard library only).
 
 Dissection A, to 5 decimal places (nodes 2, 3, 4 and 8 are T-junctions):
@@ -137,7 +174,7 @@ triangles  0-2-1  0-3-2  0-4-3  0-6-5  1-2-8  1-8-7  3-9-7  4-5-9  5-10-9
 ## Verification
 
 ```bash
-python3 verify.py        # both sets; `python3 verify.py 9` or `python3 verify.py 11` for one
+python3 verify.py        # all sets; `python3 verify.py 13`, for example, for one
 ```
 
 `verify.py` knows nothing about how the dissections were found. For each dissection it checks, in
@@ -151,6 +188,9 @@ exact arithmetic:
    Q[x]/(P), signs are decided by rational interval arithmetic); the T-junction nodes lie on their
    segments; each area equals (1 + 4r\*)/9 or (1 − 5r\*)/9 exactly, so the range is exactly r\*;
 3. P is irreducible modulo a prime, hence over Q: r\* has degree 15 (for 11 triangles: 30, modulo 37).
+
+For 13 triangles only the first check applies, with the bound 1.4503 × 10⁻¹²; the T-junction nodes are also checked to lie
+strictly inside their segments.
 
 Output obtained (about 30 seconds):
 
@@ -177,7 +217,11 @@ dissection_A.json: 11 triangles, 11 nodes, 3 T-junctions
   algebraic check: valid dissection of the unit square at r = r*; 6 areas (1 + 5 r*)/11, 5 areas (1 - 6 r*)/11; range = r* exactly
 r* = 0.000000056822524812112744160621111804...
 r* < 0.000004152 (previous record, Mansow 2003): ratio 73.07
-ALL CHECKS PASSED (4 dissection(s))
+=== 13 triangles (data/n13)
+dissection_A.json: 13 triangles, 13 nodes, 4 T-junctions
+  rational check : valid dissection of the unit square, range = 0.000000000001450290856427035683044283... < 0.0000000000014503
+  7 areas above 1/13, 6 below; ratio to the previous bound (Ji 2026): 2479
+ALL CHECKS PASSED (5 dissection(s))
 ```
 
 The verifier rejects deliberately corrupted data (a moved node, a changed coefficient, a reversed

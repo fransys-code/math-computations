@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Standalone exact verifier for the dissections of the unit square into 9 triangles (data/) and into 11
-triangles (data/n11/).
+"""Standalone exact verifier for the dissections of the unit square into 9 triangles (data/), into 11
+triangles (data/n11/) and into 13 triangles (data/n13/).
 
 Python 3 standard library only; knows nothing about how the dissections were found.
 
-For each dissection, two independent checks.
+For each dissection, two independent checks (for 13 triangles, only the first one: the data are rational).
 
 1. Rational check. The nodes are given as exact rationals (a rational perturbation of the optimal
    dissection). Checks, in exact rational arithmetic: every node is in the closed unit square, every
@@ -22,7 +22,7 @@ For each dissection, two independent checks.
 P is also checked to be irreducible over Q (it is irreducible modulo a prime), so r* is algebraic of
 degree deg P.
 
-usage: verify.py [9] [11]      (default: both sets)
+usage: verify.py [9] [11] [13]      (default: all sets)
 """
 import glob
 import json
@@ -35,6 +35,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SETS = {
     9: ('data', Fraction(7261, 10 ** 9), Fraction(12735, 10 ** 8), 'Li 2026'),
     11: (os.path.join('data', 'n11'), Fraction(56823, 10 ** 12), Fraction(4152, 10 ** 9), 'Mansow 2003'),
+}
+# sets given by rational coordinates only (no range polynomial)
+RATIONAL_SETS = {
+    13: (os.path.join('data', 'n13'), Fraction(14503, 10 ** 16), Fraction(3595, 10 ** 12), 'Ji 2026'),
 }
 
 
@@ -285,6 +289,31 @@ def verify_set(n):
     return len(files)
 
 
+def verify_rational_set(n):
+    folder, claimed, previous, source = RATIONAL_SETS[n]
+    print('=== %d triangles (%s)' % (n, folder))
+    files = sorted(glob.glob(os.path.join(HERE, folder, 'dissection_*.json')))
+    assert files, 'no dissection file'
+    for f in files:
+        d = json.load(open(f))
+        tri = d['triangles']
+        assert len(tri) == n
+        nodes = [(Fraction(x), Fraction(y)) for x, y in d['nodes_rational']]
+        print('%s: %d triangles, %d nodes, %d T-junctions' % (os.path.basename(f), n, len(nodes), len(d['t_junctions'])))
+        twice = check_tiling(nodes, tri, lambda v: (v > 0) - (v < 0), Fraction(0), Fraction(1), Fraction(2))
+        for a, v, b in d['t_junctions']:
+            assert orient(nodes[a], nodes[v], nodes[b]) == 0, 'T-junction node not on its segment'
+            assert min(nodes[a], nodes[b]) < nodes[v] < max(nodes[a], nodes[b]), 'T-junction node outside its segment'
+        rng = (max(twice) - min(twice)) / 2
+        assert rng < claimed < previous
+        high = [a / 2 > Fraction(1, n) for a in twice]
+        assert high == [bool(z) for z in d['high_area']]
+        print('  rational check : valid dissection of the unit square, range = %s... < %s' % (decimal(rng, 36), decimal(claimed, 16)))
+        print('  %d areas above 1/%d, %d below; ratio to the previous bound (%s): %.0f' % (sum(high), n, n - sum(high), source, float(previous / rng)))
+    return len(files)
+
+
 if __name__ == '__main__':
-    total = sum(verify_set(int(a)) for a in (sys.argv[1:] or sorted(SETS)))
+    wanted = [int(a) for a in sys.argv[1:]] or sorted([*SETS, *RATIONAL_SETS])
+    total = sum(verify_set(n) if n in SETS else verify_rational_set(n) for n in wanted)
     print('ALL CHECKS PASSED (%d dissection(s))' % total)
